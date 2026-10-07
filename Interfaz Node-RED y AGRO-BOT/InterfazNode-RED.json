@@ -43,7 +43,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 220,
+        "x": 160,
         "y": 540,
         "wires": [
             [
@@ -1835,7 +1835,7 @@
         "type": "function",
         "z": "eaba62dd30aeb735",
         "name": "Node",
-        "func": "let edit = flow.get(\"edit_mode\");\n\n//  BLOQUEAR si no está en edición\nif (!edit) {\n    return null;\n}\n\nlet schedule = flow.get(\"schedule\") || {};\n\n//  LIMPIEZA Y VALIDACIÓN\nfor (let i = 1; i <= 12; i++) {\n\n    let day = String(i);\n\n    if (!schedule[day]) {\n        schedule[day] = {};\n    }\n\n    //  SI ESTÁ DESACTIVADO → respetar\n    if (schedule[day].enabled === false) {\n        schedule[day] = { enabled: false };\n        continue;\n    }\n\n    let start = schedule[day].start;\n    let end = schedule[day].end;\n\n    //  CASO 1: ambos vacíos → desactivar\n    if ((!start || start === \"\") && (!end || end === \"\")) {\n        schedule[day] = { enabled: true };\n        continue;\n    }\n\n    //  CASO 2: solo start vacío\n    if (!start || start === \"\") {\n        schedule[day].start = \"00:00\";\n    }\n\n    //  CASO 3: solo end vacío\n    if (!end || end === \"\") {\n        schedule[day].end = \"23:59\";\n    }\n\n    //  LIMPIAR enabled si estaba activo\n    schedule[day] = {\n        start: schedule[day].start,\n        end: schedule[day].end\n    };\n}\n\n//  GUARDAR LOCAL\nflow.set(\"schedule\", schedule);\n\n//  SALIR DE MODO EDICIÓN\nflow.set(\"edit_mode\", false);\n\n//  ENVIAR AL BACKEND\nmsg.payload = {\n    lighting: {\n        schedule: schedule\n    }\n};\n\n//  apagar switch visual\nlet msg2 = { payload: false };\n\nreturn [msg, msg2];",
+        "func": "let edit = flow.get(\"edit_mode\");\n\n//  BLOQUEAR si no está en edición\nif (!edit) {\n    return null;\n}\n\nlet schedule = flow.get(\"schedule\") || {};\nnode.warn(\"SCHEDULE ANTES DE LIMPIAR: \" + JSON.stringify(schedule));\n//  LIMPIEZA Y VALIDACIÓN\nfor (let i = 1; i <= 12; i++) {\n\n    let day = String(i);\n\n    if (!schedule[day]) {\n        schedule[day] = {};\n    }\n\n    //  SI ESTÁ DESACTIVADO → respetar\n    if (schedule[day].enabled === false) {\n        schedule[day] = { enabled: false };\n        continue;\n    }\n\n    let start = schedule[day].start;\n    let end = schedule[day].end;\n\n    //  CASO 1: ambos vacíos → desactivar\n    if ((!start || start === \"\") && (!end || end === \"\")) {\n        schedule[day] = { enabled: true };\n        continue;\n    }\n\n    //  CASO 2: solo start vacío\n    if (!start || start === \"\") {\n        schedule[day].start = \"00:00\";\n    }\n\n    //  CASO 3: solo end vacío\n    if (!end || end === \"\") {\n        schedule[day].end = \"23:59\";\n    }\n\n    //  LIMPIAR enabled si estaba activo\n    schedule[day] = {\n        start: schedule[day].start,\n        end: schedule[day].end\n    };\n}\n\n//  GUARDAR LOCAL\nflow.set(\"schedule\", schedule);\n\n//  SALIR DE MODO EDICIÓN\nflow.set(\"edit_mode\", false);\n\n//  ENVIAR AL BACKEND\nmsg.payload = {\n    lighting: {\n        schedule: schedule\n    }\n};\n\n//  apagar switch visual\nlet msg2 = { payload: false };\n\nreturn [msg, msg2];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
@@ -1865,7 +1865,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1560,
         "wires": [
             []
@@ -1883,7 +1883,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1600,
         "wires": [
             []
@@ -1901,7 +1901,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1640,
         "wires": [
             []
@@ -1919,7 +1919,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1680,
         "wires": [
             []
@@ -1937,7 +1937,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1720,
         "wires": [
             []
@@ -1955,7 +1955,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1760,
         "wires": [
             []
@@ -1973,7 +1973,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1800,
         "wires": [
             []
@@ -1991,7 +1991,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1840,
         "wires": [
             []
@@ -2009,7 +2009,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1880,
         "wires": [
             []
@@ -2027,7 +2027,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1920,
         "wires": [
             []
@@ -2045,7 +2045,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 1960,
         "wires": [
             []
@@ -2063,7 +2063,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2340,
+        "x": 2520,
         "y": 2000,
         "wires": [
             []
@@ -2297,8 +2297,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1560,
+        "x": 1330,
+        "y": 1840,
         "wires": [
             [
                 "467828e5d330feca"
@@ -2317,8 +2317,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1600,
+        "x": 1330,
+        "y": 1880,
         "wires": [
             [
                 "3b09b69b48cd94de"
@@ -2337,8 +2337,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1640,
+        "x": 1330,
+        "y": 1920,
         "wires": [
             [
                 "6e46d40ee6de4ce7"
@@ -2357,8 +2357,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1680,
+        "x": 1330,
+        "y": 1960,
         "wires": [
             [
                 "5e8e9ddb107a6918"
@@ -2377,8 +2377,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1720,
+        "x": 1330,
+        "y": 2000,
         "wires": [
             [
                 "3f8cbfc75c3277f3"
@@ -2397,8 +2397,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1760,
+        "x": 1330,
+        "y": 2040,
         "wires": [
             [
                 "738a954a2cc534dc"
@@ -2417,8 +2417,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1800,
+        "x": 1330,
+        "y": 2080,
         "wires": [
             [
                 "b05ca432742c8bc7"
@@ -2437,8 +2437,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1840,
+        "x": 1330,
+        "y": 2120,
         "wires": [
             [
                 "5fac64c4e06e36c0"
@@ -2457,8 +2457,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1450,
-        "y": 1880,
+        "x": 1330,
+        "y": 2160,
         "wires": [
             [
                 "72a87154f5b3456f"
@@ -2477,8 +2477,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1440,
-        "y": 1920,
+        "x": 1320,
+        "y": 2200,
         "wires": [
             [
                 "2c3236511325c2c3"
@@ -2497,8 +2497,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1440,
-        "y": 1960,
+        "x": 1320,
+        "y": 2240,
         "wires": [
             [
                 "99774b8762dc623f"
@@ -2517,8 +2517,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1440,
-        "y": 2000,
+        "x": 1320,
+        "y": 2280,
         "wires": [
             [
                 "20a04f176b4c300f"
@@ -2537,8 +2537,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1560,
+        "x": 2230,
+        "y": 2060,
         "wires": [
             [
                 "220638e7c0ebafac"
@@ -2557,8 +2557,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1600,
+        "x": 2230,
+        "y": 2100,
         "wires": [
             [
                 "076acbd3486db93d"
@@ -2577,8 +2577,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1640,
+        "x": 2230,
+        "y": 2140,
         "wires": [
             [
                 "dbfc274976d6a8a4"
@@ -2597,8 +2597,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1680,
+        "x": 2230,
+        "y": 2180,
         "wires": [
             [
                 "1f2f26d8af70ac8d"
@@ -2617,8 +2617,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1720,
+        "x": 2230,
+        "y": 2220,
         "wires": [
             [
                 "b272c939f885e1d3"
@@ -2637,8 +2637,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1760,
+        "x": 2230,
+        "y": 2260,
         "wires": [
             [
                 "245759cc6ebe3a06"
@@ -2657,8 +2657,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1800,
+        "x": 2230,
+        "y": 2300,
         "wires": [
             [
                 "285dbd3eea1a5965"
@@ -2677,8 +2677,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1840,
+        "x": 2230,
+        "y": 2340,
         "wires": [
             [
                 "63b7854f57ca6f6c"
@@ -2697,8 +2697,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1880,
+        "x": 2230,
+        "y": 2380,
         "wires": [
             [
                 "f7e492d7c6af519a"
@@ -2717,8 +2717,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1920,
+        "x": 2230,
+        "y": 2420,
         "wires": [
             [
                 "96e6364c14c2d1fe"
@@ -2737,8 +2737,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 1960,
+        "x": 2230,
+        "y": 2460,
         "wires": [
             [
                 "67a0403a1652bff7"
@@ -2757,8 +2757,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1750,
-        "y": 2000,
+        "x": 2230,
+        "y": 2500,
         "wires": [
             [
                 "656c4fd77a6039af"
@@ -2795,7 +2795,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1560,
         "wires": [
             [
@@ -2815,7 +2815,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1600,
         "wires": [
             [
@@ -2835,7 +2835,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1640,
         "wires": [
             [
@@ -2855,7 +2855,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1680,
         "wires": [
             [
@@ -2875,7 +2875,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1720,
         "wires": [
             [
@@ -2895,7 +2895,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1760,
         "wires": [
             [
@@ -2915,7 +2915,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1800,
         "wires": [
             [
@@ -2935,7 +2935,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1840,
         "wires": [
             [
@@ -2955,7 +2955,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1880,
         "wires": [
             [
@@ -2975,7 +2975,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1920,
         "wires": [
             [
@@ -2995,7 +2995,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 1960,
         "wires": [
             [
@@ -3015,7 +3015,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 2060,
+        "x": 2240,
         "y": 2000,
         "wires": [
             [
@@ -3226,7 +3226,7 @@
         "type": "function",
         "z": "eaba62dd30aeb735",
         "name": "Guardar schedule",
-        "func": "let schedule = msg.payload;\n\n// Si viene como string\nif (typeof schedule === \"string\") {\n    try {\n        schedule = JSON.parse(schedule);\n    } catch (e) {\n        node.warn(\"Error parseando schedule\");\n        return null;\n    }\n}\n\nif (schedule && typeof schedule === \"object\") {\n    flow.set(\"schedule\", schedule);\n}\n\nreturn msg;",
+        "func": "let schedule = flow.get(\"schedule\") || {};\nnode.warn(\"GUARDAR RECIBE: \" + JSON.stringify(schedule));\n\nnode.warn(\"========== GUARDAR SCHEDULE ==========\");\nnode.warn(JSON.stringify(schedule));\n\nmsg.payload = {\n    lighting: {\n        schedule: schedule\n    }\n};\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -7285,7 +7285,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2340,
+        "x": 2380,
         "y": 900,
         "wires": [
             [
@@ -7319,7 +7319,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1560,
         "wires": [
             [
@@ -7353,7 +7353,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1600,
         "wires": [
             [
@@ -7387,7 +7387,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1640,
         "wires": [
             [
@@ -7421,7 +7421,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1680,
         "wires": [
             [
@@ -7455,7 +7455,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1720,
         "wires": [
             [
@@ -7489,7 +7489,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1760,
         "wires": [
             [
@@ -7523,7 +7523,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1800,
         "wires": [
             [
@@ -7557,7 +7557,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1840,
         "wires": [
             [
@@ -7591,7 +7591,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1880,
         "wires": [
             [
@@ -7625,7 +7625,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1920,
         "wires": [
             [
@@ -7659,7 +7659,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 1960,
         "wires": [
             [
@@ -7693,7 +7693,7 @@
         "offvalueType": "bool",
         "officon": "",
         "offcolor": "",
-        "x": 2210,
+        "x": 2390,
         "y": 2000,
         "wires": [
             [
@@ -9269,8 +9269,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1560,
+        "x": 1470,
+        "y": 1840,
         "wires": []
     },
     {
@@ -9293,8 +9293,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1560,
+        "x": 2370,
+        "y": 2060,
         "wires": []
     },
     {
@@ -9317,8 +9317,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1600,
+        "x": 1470,
+        "y": 1880,
         "wires": []
     },
     {
@@ -9341,8 +9341,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1640,
+        "x": 1470,
+        "y": 1920,
         "wires": []
     },
     {
@@ -9365,8 +9365,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1680,
+        "x": 1470,
+        "y": 1960,
         "wires": []
     },
     {
@@ -9389,8 +9389,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1720,
+        "x": 1470,
+        "y": 2000,
         "wires": []
     },
     {
@@ -9413,8 +9413,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1760,
+        "x": 1470,
+        "y": 2040,
         "wires": []
     },
     {
@@ -9437,8 +9437,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1800,
+        "x": 1470,
+        "y": 2080,
         "wires": []
     },
     {
@@ -9461,8 +9461,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1840,
+        "x": 1470,
+        "y": 2120,
         "wires": []
     },
     {
@@ -9485,8 +9485,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1590,
-        "y": 1880,
+        "x": 1470,
+        "y": 2160,
         "wires": []
     },
     {
@@ -9509,8 +9509,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1600,
-        "y": 1920,
+        "x": 1480,
+        "y": 2200,
         "wires": []
     },
     {
@@ -9533,8 +9533,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1600,
-        "y": 1960,
+        "x": 1500,
+        "y": 2240,
         "wires": []
     },
     {
@@ -9557,8 +9557,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1600,
-        "y": 2000,
+        "x": 1480,
+        "y": 2280,
         "wires": []
     },
     {
@@ -9581,8 +9581,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1600,
+        "x": 2370,
+        "y": 2100,
         "wires": []
     },
     {
@@ -9605,8 +9605,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1640,
+        "x": 2370,
+        "y": 2140,
         "wires": []
     },
     {
@@ -9629,8 +9629,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1680,
+        "x": 2370,
+        "y": 2180,
         "wires": []
     },
     {
@@ -9653,8 +9653,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1720,
+        "x": 2370,
+        "y": 2220,
         "wires": []
     },
     {
@@ -9677,8 +9677,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1760,
+        "x": 2370,
+        "y": 2260,
         "wires": []
     },
     {
@@ -9701,8 +9701,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1800,
+        "x": 2370,
+        "y": 2300,
         "wires": []
     },
     {
@@ -9725,8 +9725,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1840,
+        "x": 2370,
+        "y": 2340,
         "wires": []
     },
     {
@@ -9749,8 +9749,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1880,
+        "x": 2370,
+        "y": 2380,
         "wires": []
     },
     {
@@ -9773,8 +9773,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1920,
+        "x": 2370,
+        "y": 2420,
         "wires": []
     },
     {
@@ -9797,8 +9797,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 1960,
+        "x": 2370,
+        "y": 2460,
         "wires": []
     },
     {
@@ -9821,8 +9821,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1890,
-        "y": 2000,
+        "x": 2370,
+        "y": 2500,
         "wires": []
     },
     {
@@ -11255,7 +11255,7 @@
         "page": "",
         "ui": "",
         "name": "Patron Led",
-        "order": 20,
+        "order": 12,
         "width": "2",
         "height": "2",
         "head": "",
@@ -11331,7 +11331,7 @@
         "page": "",
         "ui": "",
         "name": "Brillo",
-        "order": 15,
+        "order": 11,
         "width": "1",
         "height": "2",
         "head": "",
@@ -11409,7 +11409,7 @@
         "page": "",
         "ui": "",
         "name": "Electrovalvula2",
-        "order": 11,
+        "order": 14,
         "width": "1",
         "height": "2",
         "head": "",
@@ -11435,7 +11435,7 @@
         "page": "",
         "ui": "",
         "name": "Electrovalvula1",
-        "order": 10,
+        "order": 13,
         "width": "1",
         "height": "2",
         "head": "",
@@ -11461,7 +11461,7 @@
         "page": "",
         "ui": "",
         "name": "Pump",
-        "order": 12,
+        "order": 15,
         "width": "1",
         "height": "2",
         "head": "",
@@ -11535,7 +11535,7 @@
         "page": "",
         "ui": "",
         "name": "Luces",
-        "order": 14,
+        "order": 10,
         "width": "1",
         "height": "2",
         "head": "",
@@ -13790,7 +13790,7 @@
         "page": "",
         "ui": "",
         "name": "MIxer",
-        "order": 13,
+        "order": 16,
         "width": "1",
         "height": "2",
         "head": "",
@@ -14454,7 +14454,7 @@
         "z": "eaba62dd30aeb735",
         "name": "Volumen Ciclo",
         "group": "c1ee700105a6f413",
-        "order": 16,
+        "order": 17,
         "value": "payload",
         "valueType": "msg",
         "width": "1",
@@ -14510,7 +14510,7 @@
         "z": "eaba62dd30aeb735",
         "name": "Volumen Riego",
         "group": "c1ee700105a6f413",
-        "order": 18,
+        "order": 19,
         "value": "payload",
         "valueType": "msg",
         "width": "1",
@@ -14853,7 +14853,7 @@
         "chartType": "bar",
         "category": "topic",
         "categoryType": "msg",
-        "xAxisLabel": "Tiempo",
+        "xAxisLabel": "Fecha y Hora",
         "xAxisProperty": "equis",
         "xAxisPropertyType": "msg",
         "xAxisType": "category",
@@ -14997,7 +14997,7 @@
         "finalize": "",
         "libs": [],
         "x": 400,
-        "y": 2140,
+        "y": 2120,
         "wires": [
             [
                 "e2c7f5774ece7aec"
@@ -15016,7 +15016,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 400,
+        "x": 380,
         "y": 2180,
         "wires": [
             [
@@ -15204,7 +15204,7 @@
         "page": "",
         "ui": "",
         "name": "VCiclo",
-        "order": 17,
+        "order": 18,
         "width": "1",
         "height": "1",
         "head": "",
@@ -15228,7 +15228,7 @@
         "page": "",
         "ui": "",
         "name": "VRiego",
-        "order": 19,
+        "order": 20,
         "width": "1",
         "height": "1",
         "head": "",
@@ -15242,6 +15242,32 @@
         "y": 2280,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "5d47ac9ecc82d774",
+        "type": "inject",
+        "z": "eaba62dd30aeb735",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[]",
+        "payloadType": "json",
+        "x": 610,
+        "y": 2200,
+        "wires": [
+            [
+                "e2c7f5774ece7aec",
+                "0e78a29c6f00ccd7"
+            ]
         ]
     },
     {
@@ -15777,7 +15803,7 @@
         }
     },
     {
-        "id": "d6f661c6f0ff0902",
+        "id": "70241a9e246a0e40",
         "type": "global-config",
         "env": [],
         "modules": {

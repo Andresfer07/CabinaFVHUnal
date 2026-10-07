@@ -91,9 +91,9 @@ def calculate_vpd(temp_c, rh_percent):
 
 def is_time_in_range(start, end, now):
     if start <= end:
-        return start <= now <= end
+        return start <= now < end
     else:
-        return now >= start or now <= end
+        return now >= start or now < end
 
 def publish_all(sensors=None):
     """Lee sensores y envía telemetría completa a Node-RED y ThingsBoard."""
@@ -273,7 +273,11 @@ def publish_all(sensors=None):
 
 
 def on_message(c, u, msg):
+    
     try:
+        print("========== MQTT RECIBIDO ==========")
+        print(msg.topic)
+        print(msg.payload.decode())
         data = json.loads(msg.payload.decode())
         updates_applied = 0
         state = get_state()

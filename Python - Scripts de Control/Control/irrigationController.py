@@ -1269,7 +1269,8 @@ def run_scheduler():
         scheduled_dt = datetime.strptime(scheduled, "%H:%M").replace(
             year=now_dt.year, month=now_dt.month, day=now_dt.day
         )
-        if abs((now_dt - scheduled_dt).total_seconds()) < 30 and completed_today[idx] == 0:
+        if now_dt >= scheduled_dt and completed_today[idx] == 0:
+        #if abs((now_dt - scheduled_dt).total_seconds()) < 30 and completed_today[idx] == 0:
             if irrigate_seconds(get_duration_today(), "programado"):
                 completed_today[idx] = 1
                 update_state("irrigation", "completed_today", completed_today)
