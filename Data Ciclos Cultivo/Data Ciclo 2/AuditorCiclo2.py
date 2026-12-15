@@ -581,6 +581,26 @@ if len(saltos_running) > 0:
         .to_string(index=False)
     )
 
+# ============================================================
+# CALIDAD Y DEPURACIÓN DE SENSORES
+# ============================================================
+print("\n" + "=" * 70)
+print("CALIDAD Y DEPURACIÓN DE SENSORES")
+print("=" * 70)
+
+for v in ["temp_in", "temp_out", "hum_in", "hum_out"]:
+    s = pd.to_numeric(df_run[v], errors="coerce")
+    print(f"\n{v}\n  Valores 0: {(s == 0).sum():,}\n  NaN: {s.isna().sum():,}")
+    df_run[v] = s.where(s != 0)          # los 0 no son mediciones válidas
+
+for v in ["hum_in", "hum_out"]:
+    s = df_run[v]
+    df_run[v + "_flag"] = s > 100
+    print(f"\n{v} > 100 %: {df_run[v + '_flag'].sum():,} | "
+          f"máx. original: {s.max():.2f} | promedio original: {s.mean():.3f}")
+    df_run[v] = s.clip(upper=100)
+    print(f"{v}: promedio tras el recorte: {df_run[v].mean():.3f}")
+
 
 # ============================================================
 # ANÁLISIS DE RANGO
@@ -729,6 +749,19 @@ analizar_rango(
     HUM_MAX
 )
 
+analizar_rango(
+    df_run,
+    "temp_out",
+    TEMP_MIN,
+    TEMP_MAX
+)
+
+analizar_rango(
+    df_run,
+    "hum_out",
+    HUM_MIN,
+    HUM_MAX
+)
 
 # ============================================================
 # ESTADÍSTICAS DURANTE RUNNING
@@ -1030,21 +1063,11 @@ if "water_level" in df_run.columns:
 # HUMEDAD > 100 %
 # ============================================================
 
-if "hum_in" in df_run.columns:
+if "hum_in_flag" in df_run.columns:
 
-    hum = pd.to_numeric(
-        df_run["hum_in"],
-        errors="coerce"
-    )
-
-    print(
-        "\n--- HUMEDAD REGISTRADA > 100 % ---"
-    )
-
-    print(
-        f"hum_in > 100 % durante running: "
-        f"{np.sum(hum > 100):,}"
-    )
+    print("\n--- HUMEDAD REGISTRADA > 100 % ---")
+    print(f"hum_in > 100 %:  {df_run['hum_in_flag'].sum():,}")
+    print(f"hum_out > 100 %: {df_run['hum_out_flag'].sum():,}")
 
 # ============================================================
 # AUDITORÍA DEL VPD
@@ -2962,6 +2985,15 @@ print(
 )
 
 
+
+for c in ["temp_low","temp_medium","temp_high","humidity_low","humidity_medium",
+          "humidity_high","delta_low_h","delta_high_h","delta_low_t","delta_high_t",
+          "duration_per_day","irrigation_times","temp_emergency",
+          "time_irrigation_emergency","pressurize_time"]:
+    if c in df_run.columns:
+        print(c, df_run[c].dropna().unique()[:10])
+
+
 # ============================================================
 # FINAL
 # ============================================================
@@ -2990,7 +3022,7 @@ print(
 
 print(
     "4. Los valores de humedad superiores a "
-    "100 % se conservan y se reportan."
+    "100 % se marcan y se recortan a 100%."
 )
 
 print(

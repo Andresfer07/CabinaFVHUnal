@@ -759,6 +759,29 @@ if "water_level" in df_run.columns:
 
 
 # ============================================================
+# DEPURACIÓN DE HUMEDAD > 100 %: MARCAR Y RECORTAR
+# ============================================================
+
+print("\n" + "=" * 80)
+print("DEPURACIÓN DE HUMEDAD > 100 %")
+print("=" * 80)
+
+for v in ["hum_in", "hum_out"]:
+    if v in df_run.columns:
+        s = pd.to_numeric(df_run[v], errors="coerce")
+        df_run[v + "_flag"] = s > 100
+
+        print(f"\n{v}")
+        print(f"  Lecturas > 100 %:         {df_run[v + '_flag'].sum():,}")
+        print(f"  Máximo original:          {s.max():.2f}")
+        print(f"  Promedio original:        {s.mean():.3f}")
+
+        df_run[v] = s.clip(upper=100)
+
+        print(f"  Promedio tras el recorte: {df_run[v].mean():.3f}")
+
+
+# ============================================================
 # ANÁLISIS DE RANGO
 # ============================================================
 
@@ -900,6 +923,20 @@ analizar_rango(
 analizar_rango(
     df_run,
     "hum_in",
+    HUM_MIN,
+    HUM_MAX
+)
+
+analizar_rango(
+    df_run,
+    "temp_out",
+    TEMP_MIN,
+    TEMP_MAX
+)
+
+analizar_rango(
+    df_run,
+    "hum_out",
     HUM_MIN,
     HUM_MAX
 )
@@ -1053,21 +1090,10 @@ if "water_level" in df_run.columns:
 # HUMEDAD > 100 %
 # ============================================================
 
-if "hum_in" in df_run.columns:
-
-    hum = pd.to_numeric(
-        df_run["hum_in"],
-        errors="coerce"
-    )
-
-    print(
-        "\n--- HUMEDAD REGISTRADA > 100 % ---"
-    )
-
-    print(
-        f"hum_in > 100 % durante running: "
-        f"{np.sum(hum > 100):,}"
-    )
+if "hum_in_flag" in df_run.columns:
+    print("\n--- HUMEDAD REGISTRADA > 100 % ---")
+    print(f"hum_in > 100 % durante running: {df_run['hum_in_flag'].sum():,}")
+    print(f"hum_out > 100 % durante running: {df_run['hum_out_flag'].sum():,}")
 
 # ============================================================
 # AUDITORÍA DEL VPD
@@ -2858,6 +2884,14 @@ if len(interrupciones) > 0:
     )
 
 
+for c in ["temp_low","temp_medium","temp_high","humidity_low","humidity_medium",
+          "humidity_high","delta_low_h","delta_high_h","delta_low_t","delta_high_t",
+          "duration_per_day","irrigation_times","temp_emergency",
+          "time_irrigation_emergency","pressurize_time"]:
+    if c in df_run.columns:
+        print(c, df_run[c].dropna().unique()[:10])
+
+
 # ============================================================
 # FINAL
 # ============================================================
@@ -2897,7 +2931,7 @@ print(
 
 print(
     "5. Los valores de humedad superiores a "
-    "100 % se conservan y se reportan."
+    "100 % se marcan y se recortan a 100 %."
 )
 
 print(
